@@ -1,0 +1,127 @@
+# RankedSMP configuration. Times are in seconds unless the key says otherwise.
+
+server-name: "Ranked SMP"
+message-prefix: "<dark_gray>[<gold>Ranked</gold>]</dark_gray> "
+
+# ---------------------------------------------------------------- Elo
+elo:
+  k-factor: 32
+  provisional-k-factor: 48
+  provisional-fights: 10        # first N PvP kills/deaths use the provisional K
+  rating-floor: 100
+  credit-window: 15             # damage in the last N seconds is used to split Elo
+  same-victim-cooldown: 3600    # no Elo for killing the same player again within this time
+  block-same-ip: true
+
+# Minimum Elo for each rank. Anything below Coal is Unranked.
+ranks:
+  coal: 750
+  copper: 850
+  iron: 950
+  gold: 1050
+  redstone: 1150
+  emerald: 1250
+  diamond: 1350
+  netherite: 1500
+
+# ---------------------------------------------------------------- First join
+first-join:
+  protection-minutes: 30
+  rules:
+    - "<gold><bold>How it works</bold></gold>"
+    - "<gray>• Kill players to gain <yellow>Elo</yellow>. Beating stronger players is worth more."
+    - "<gray>• Kill anyone in the <gold>top 3</gold> and you <gold>swap places</gold> with them."
+    - "<gray>• #1 gets 20 hearts, #2 and #3 get 15. The top 5 get a backpack (/backpack)."
+    - "<gray>• Logging out in combat kills you. No teleport commands. Max 4 totems."
+    - "<gray>• Watch for <red>Bounty Hunter</red> events!"
+  # The starting-rank spin. Weights don't have to add up to 100.
+  spin:
+    unranked: { weight: 50, elo: 700 }
+    coal:     { weight: 25, elo: 800 }
+    copper:   { weight: 15, elo: 900 }
+    iron:     { weight: 10, elo: 1000 }
+
+# ---------------------------------------------------------------- Top players
+top-players:
+  hearts:
+    '1': 20
+    '2': 15
+    '3': 15
+  swap:
+    enabled: true
+    top-spots: 3                # killing someone in these spots swaps Elo with them
+    pair-cooldown-hours: 24     # the same two players can't swap again within this time
+  glow:
+    enabled: true
+    radius: 64                  # #1 glows when another player is this close
+
+backpack:
+  sizes:                        # must be multiples of 9, max 27
+    '1': 27
+    '2': 18
+    '3': 18
+    '4': 9
+    '5': 9
+
+# ---------------------------------------------------------------- Bounty Hunter
+bounty:
+  enabled: true
+  interval-minutes-min: 120
+  interval-minutes-max: 180
+  min-players: 5
+  warning-seconds: 60
+  duration-minutes: 18
+  elo-multiplier: 2.0           # applies to kills on the target and kills by the target
+  survive-bonus-per-kill: 10
+  survive-bonus-cap: 50
+
+# ---------------------------------------------------------------- Combat
+combat:
+  tag-seconds: 20
+  block-elytra: true
+  block-firework-boost: true
+  block-riptide: true
+  block-ender-pearls: true
+
+lunge:
+  enabled: true
+  max-uses: 3
+  window-seconds: 30
+
+totems:
+  max-carried: 4                # inventory + offhand + backpack. Shulkers and ender chest don't count.
+
+# Commands blocked for everyone without rankedsmp.bypass.teleport (ops have it by default).
+blocked-commands:
+  - home
+  - homes
+  - sethome
+  - delhome
+  - spawn
+  - tpa
+  - tpahere
+  - tpaccept
+  - tpdeny
+  - tpask
+  - tpyes
+  - tpno
+  - tpr
+  - rtp
+  - randomtp
+  - wild
+  - warp
+  - warps
+  - back
+
+# ---------------------------------------------------------------- Decay and seasons
+decay:
+  enabled: true
+  min-elo: 1500                 # only players at or above this decay, and never below it
+  offline-days: 3
+  amount-per-day: 10
+
+seasons:
+  auto-reset: true
+  length-weeks: 6
+  reset-center: 800             # new Elo = center + (old - center) * keep
+  keep: 0.5

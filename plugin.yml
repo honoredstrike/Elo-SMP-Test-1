@@ -1,0 +1,28 @@
+name: RankedSMP
+version: '${version}'
+main: com.rankedsmp.RankedSMP
+api-version: '1.21'
+description: Elo-ranked SMP with ore ranks, top-player perks, combat rules and bounty events.
+
+commands:
+  elo:
+    description: Show your Elo and rank, or another player's.
+    usage: /elo [player]
+  leaderboard:
+    description: Show the top players.
+    aliases: [lb, top]
+  backpack:
+    description: Open your top-5 backpack.
+    aliases: [bp]
+  rankedadmin:
+    description: RankedSMP admin commands.
+    aliases: [rsa]
+    permission: rankedsmp.admin
+
+permissions:
+  rankedsmp.admin:
+    description: Use /rankedadmin.
+    default: op
+  rankedsmp.bypass.teleport:
+    description: Use teleport commands that are otherwise blocked.
+    default: op
